@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Emam Hossain | IT & Import Accounts Coordinator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-text: #ffffff;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --radius-card: 1rem;
+      --radius-btn: 0.65rem;
+      --radius-badge: 9999px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      transition: all 0.25s ease;
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-radius: var(--radius-btn);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-btn);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .theme-badge {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius-badge);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-bg {
+      background-color: var(--accent);
+    }
+
+    .accent-border {
+      border-color: var(--accent);
+    }
+
+    .text-sec {
+      color: var(--text-secondary);
+    }
+
+    .text-mut {
+      color: var(--text-muted);
+    }
+
+    .border-thm {
+      border-color: var(--border-color);
+    }
+
+    /* Smooth page fade transition */
+    .page-enter {
+      animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Print styles for CV Download */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-cv-area, #printable-cv-area * {
+        visibility: visible;
+      }
+      #printable-cv-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/20">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-thm transition-colors duration-200" style="background-color: color-mix(in srgb, var(--bg-secondary) 88%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Brand / Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 flex items-center justify-center font-bold text-lg shadow-sm theme-btn-primary">
+            EH
+          </div>
+          <div>
+            <div id="nav-brand-name" class="font-bold text-base sm:text-lg tracking-tight leading-none group-hover:opacity-80 transition">Md. Emam Hossain</div>
+            <div id="nav-brand-role" class="text-xs text-mut mt-1 hidden sm:block">IT & Import Accounts Coordinator</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav id="desktop-nav" class="hidden xl:flex items-center gap-1">
+          <!-- Populated dynamically via JS -->
+        </nav>
+
+        <!-- Right Controls: Theme Customizer & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleThemeDrawer()" title="Customize Theme (BG, Color, Font, Shape)" class="p-2.5 theme-btn-outline flex items-center gap-2 text-xs font-semibold">
+            <i data-lucide="palette" class="w-4 h-4 accent-text"></i>
+            <span class="hidden sm:inline">Customize</span>
+          </button>
+
+          <button onclick="navigateTo('admin')" id="header-admin-btn" class="p-2.5 theme-btn-outline flex items-center gap-1.5 text-xs font-semibold">
+            <i data-lucide="lock" class="w-3.5 h-3.5 accent-text"></i>
+            <span id="header-admin-label">Admin</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 theme-btn-outline" aria-label="Open Navigation Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Slide-down Drawer -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden border-t border-thm px-4 pt-3 pb-5 space-y-1 shadow-lg" style="background-color: var(--bg-secondary);">
+      <div id="mobile-nav-links" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Theme & Appearance Customizer Drawer -->
+  <aside id="theme-drawer" class="fixed inset-y-0 right-0 z-50 w-80 max-w-[90vw] shadow-2xl border-l border-thm transform translate-x-full transition-transform duration-300 flex flex-col" style="background-color: var(--bg-secondary);">
+    <div class="p-5 border-b border-thm flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="sliders" class="w-5 h-5 accent-text"></i>
+        <h2 class="font-bold text-base">Appearance Studio</h2>
+      </div>
+      <button onclick="toggleThemeDrawer()" class="p-1.5 rounded-lg hover:bg-slate-500/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-6 overflow-y-auto flex-1">
+      <!-- Background Mode -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-mut mb-3">1. Background Theme</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="updateAppearance('bg', 'light')" data-bg="light" class="bg-option p-3 rounded-xl border border-thm text-left text-xs font-semibold flex items-center gap-2 hover:border-emerald-500">
+            <span class="w-4 h-4 rounded-full bg-slate-100 border border-slate-300"></span> Clean Light
+          </button>
+          <button onclick="updateAppearance('bg', 'ivory')" data-bg="ivory" class="bg-option p-3 rounded-xl border border-thm text-left text-xs font-semibold flex items-center gap-2 hover:border-emerald-500">
+            <span class="w-4 h-4 rounded-full bg-[#faf7f2] border border-amber-200"></span> Warm Ivory
+          </button>
+          <button onclick="updateAppearance('bg', 'dark')" data-bg="dark" class="bg-option p-3 rounded-xl border border-thm text-left text-xs font-semibold flex items-center gap-2 hover:border-emerald-500">
+            <span class="w-4 h-4 rounded-full bg-slate-900 border border-slate-700"></span> Dark Slate
+          </button>
+          <button onclick="updateAppearance('bg', 'navy')" data-bg="navy" class="bg-option p-3 rounded-xl border border-thm text-left text-xs font-semibold flex items-center gap-2 hover:border-emerald-500">
+            <span class="w-4 h-4 rounded-full bg-[#071326] border border-blue-900"></span> Deep Navy
+          </button>
+        </div>
+      </div>
+
+      <!-- Accent Color -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-mut mb-3">2. Accent Color</label>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="updateAppearance('accent', 'emerald')" title="Emerald" class="w-9 h-9 rounded-full bg-emerald-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="emerald"></button>
+          <button onclick="updateAppearance('accent', 'blue')" title="Royal Blue" class="w-9 h-9 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="blue"></button>
+          <button onclick="updateAppearance('accent', 'indigo')" title="Indigo" class="w-9 h-9 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="indigo"></button>
+          <button onclick="updateAppearance('accent', 'amber')" title="Amber Gold" class="w-9 h-9 rounded-full bg-amber-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="amber"></button>
+          <button onclick="updateAppearance('accent', 'teal')" title="Ocean Teal" class="w-9 h-9 rounded-full bg-teal-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="teal"></button>
+          <button onclick="updateAppearance('accent', 'rose')" title="Crimson Rose" class="w-9 h-9 rounded-full bg-rose-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition accent-swatch" data-accent="rose"></button>
+        </div>
+      </div>
+
+      <!-- Typography / Font Family -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-mut mb-3">3. Typography (Font)</label>
+        <div class="space-y-2">
+          <button onclick="updateAppearance('font', 'jakarta')" data-font="jakarta" class="font-option w-full p-3 rounded-xl border border-thm text-left text-sm flex items-center justify-between" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+            <span>Plus Jakarta Sans</span>
+            <span class="text-xs text-mut">Modern</span>
+          </button>
+          <button onclick="updateAppearance('font', 'inter')" data-font="inter" class="font-option w-full p-3 rounded-xl border border-thm text-left text-sm flex items-center justify-between" style="font-family: 'Inter', sans-serif;">
+            <span>Inter UI</span>
+            <span class="text-xs text-mut">Corporate</span>
+          </button>
+          <button onclick="updateAppearance('font', 'playfair')" data-font="playfair" class="font-option w-full p-3 rounded-xl border border-thm text-left text-sm flex items-center justify-between" style="font-family: 'Playfair Display', serif;">
+            <span>Playfair Editorial</span>
+            <span class="text-xs text-mut">Executive</span>
+          </button>
+          <button onclick="updateAppearance('font', 'mono')" data-font="mono" class="font-option w-full p-3 rounded-xl border border-thm text-left text-sm flex items-center justify-between" style="font-family: 'Roboto Mono', monospace;">
+            <span>Roboto Mono</span>
+            <span class="text-xs text-mut">Tech</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card & Button Shape -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-mut mb-3">4. Interface Shape</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="updateAppearance('shape', 'rounded')" data-shape="rounded" class="shape-option p-2.5 border border-thm rounded-xl text-xs font-semibold text-center">
+            Rounded
+          </button>
+          <button onclick="updateAppearance('shape', 'sharp')" data-shape="sharp" class="shape-option p-2.5 border border-thm rounded-none text-xs font-semibold text-center">
+            Sharp
+          </button>
+          <button onclick="updateAppearance('shape', 'pill')" data-shape="pill" class="shape-option p-2.5 border border-thm rounded-full text-xs font-semibold text-center">
+            Soft Pill
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-thm">
+      <button onclick="resetAppearance()" class="w-full py-2.5 px-4 theme-btn-outline text-xs font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Appearance
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Multi-Page View Container -->
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+    <!-- Active page content renders here -->
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal Container (For CV Preview, Blog Reader, Gallery Lightbox) -->
+  <div id="global-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div id="global-modal-content" class="theme-card max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <!-- Modal injected content -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-thm mt-auto py-8" style="background-color: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-sec text-center sm:text-left">
+        &copy; <span id="footer-year"></span> <strong id="footer-name">Md. Emam Hossain</strong>. All rights reserved.
+      </div>
+      <div class="flex items-center gap-4 text-xs text-mut">
+        <button onclick="navigateTo('home')" class="hover:underline">Home</button>
+        <button onclick="navigateTo('experience')" class="hover:underline">Career</button>
+        <button onclick="navigateTo('blog')" class="hover:underline">Articles</button>
+        <button onclick="navigateTo('contact')" class="hover:underline">Contact</button>
+        <button onclick="navigateTo('admin')" class="accent-text font-semibold hover:underline flex items-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Panel
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DEFAULT DATA MODEL (Pre-populated with Md. Emam Hossain's Authentic Data)
+    // =========================================================================
+    const DEFAULT_SITE_DATA = {
+      adminCredentials: {
+        username: "admin",
+        password: "123"
+      },
+      appearance: {
+        bg: "light",
+        accent: "emerald",
+        font: "jakarta",
+        shape: "rounded"
+      },
+      menuConfig: [
+        { id: "home", label: "Home", visible: true, icon: "home" },
+        { id: "about", label: "About Me", visible: true, icon: "user" },
+        { id: "experience", label: "Experience & Career", visible: true, icon: "briefcase" },
+        { id: "skills", label: "Skills", visible: true, icon: "cpu" },
+        { id: "education", label: "Education", visible: true, icon: "graduation-cap" },
+        { id: "gallery", label: "Gallery", visible: true, icon: "image" },
+        { id: "blog", label: "Blog & Articles", visible: true, icon: "book-open" },
+        { id: "contact", label: "Contact", visible: true, icon: "mail" }
+      ],
+      home: {
+        greeting: "Hello, Welcome to My Digital Portfolio",
+        fullName: "Md. Emam Hossain",
+        currentJobTitle: "IT & Import Accounts Coordinator at Five Star Fruits Agency",
+        introTagline: "Bridging Enterprise IT Infrastructure with International Fruit Import Operations & Financial Trade Compliance.",
+        careerSummary: "Results-driven IT & Import Accounts Coordinator with 3.5+ years of progressive experience managing enterprise network infrastructure, Windows Server environments, Active Directory, and end-to-end international import operations (L/C opening, bank transactions, C&F customs documentation, and supplier reconciliation with China & South Africa). Currently completing a B.Sc. in Computer Science & Engineering at Feni University.",
+        profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+        highlights: [
+          { label: "Years Experience", value: "3.5+" },
+          { label: "Organization", value: "Five Star Fruits Agency" },
+          { label: "Academic Focus", value: "B.Sc. in CSE" },
+          { label: "Core Domain", value: "IT Systems & Import Trade" }
+        ]
+      },
+      about: {
+        fullName: "Md. Emam Hossain",
+        dob: "15 October 1999",
+        showDob: true,
+        nationality: "Bangladeshi",
+        currentLocation: "Feni, Chittagong Division, Bangladesh",
+        careerObjective: "To leverage my dual expertise in Computer Science, Enterprise IT Administration, and International Import Operations to drive operational efficiency, digital transformation, and accurate financial trade compliance in forward-thinking organizations.",
+        personalIntro: "I am a dedicated technology and international trade operations professional based in Feni, Bangladesh. Over the past several years at Five Star Fruits Agency, I have evolved from managing company-wide IT hardware, LAN networking, and Windows Server infrastructure to coordinating complex international fruit imports—handling Letter of Credit (L/C) documentation, foreign supplier correspondence across China and South Africa, C&F customs clearance, and inventory accounting. Alongside my corporate career, I am pursuing my Bachelor of Science in Computer Science & Engineering at Feni University, continuously exploring practical applications of Python, data analytics, and network security."
+      },
+      experience: [
+        {
+          id: "exp-1",
+          company: "Five Star Fruits Agency",
+          location: "Feni, Bangladesh",
+          role: "IT & Import Accounts Coordinator",
+          period: "June 2024 – Present",
+          type: "Full-Time",
+          summary: "Leading end-to-end import documentation, banking compliance, international exporter communications, and enterprise IT systems administration.",
+          responsibilities: [
+            "Manage complete L/C (Letter of Credit) opening processes, bank amendments, foreign remittance documentation, and commercial invoice verification.",
+            "Coordinate directly with international fruit exporters in China and South Africa regarding shipment schedules, phytosanitary certificates, and bills of lading.",
+            "Oversee C&F (Clearing & Forwarding) agents at Chittagong Port to ensure timely customs clearance and cold-chain logistics.",
+            "Maintain accurate import cost sheets, stock & inventory reconciliation, and supplier financial ledgers.",
+            "Supervise core IT infrastructure, accounting software databases, and digital workflow security."
+          ]
+        },
+        {
+          id: "exp-2",
+          company: "Five Star Fruits Agency",
+          location: "Feni, Bangladesh",
+          role: "IT Manager",
+          period: "June 2022 – May 2024",
+          type: "Full-Time",
+          summary: "Directed office-wide IT operations, server administration, structured LAN networking, and hardware troubleshooting.",
+          responsibilities: [
+            "Configured and maintained Windows Server environments, Active Directory user policies, and local file sharing permissions.",
+            "Designed, deployed, and troubleshot office LAN/Wi-Fi networks, routers, switches, and CCTV surveillance systems.",
+            "Performed preventive hardware maintenance, OS installations, and rapid troubleshooting for workstations, thermal printers, and scanners.",
+            "Digitized daily inventory and sales reporting templates, reducing manual data entry errors across departments."
+          ]
+        }
+      ],
+      skills: {
+        itSkills: [
+          { name: "Computer Hardware & Troubleshooting", level: 95 },
+          { name: "Windows Installation & Configuration", level: 95 },
+          { name: "Networking & LAN Administration", level: 90 },
+          { name: "Windows Server Management", level: 85 },
+          { name: "Active Directory & Group Policy", level: 85 },
+          { name: "Printer, Scanner & Office Peripherals", level: 92 }
+        ],
+        businessSkills: [
+          { name: "LC Opening & Bank Documentation", level: 94 },
+          { name: "Import Documentation & Customs (C&F)", level: 92 },
+          { name: "International Exporter Communication", level: 90 },
+          { name: "Container & Shipment Tracking", level: 93 },
+          { name: "Commercial Bank Transactions & Ledgers", level: 90 },
+          { name: "Stock & Cold-Storage Inventory Management", level: 91 }
+        ]
+      },
+      education: {
+        degrees: [
+          {
+            id: "deg-1",
+            degree: "B.Sc. in Computer Science & Engineering (CSE)",
+            institution: "Feni University",
+            period: "Batch 30th • Expected Graduation: 2026",
+            details: "Coursework in Data Structures, Algorithms, Computer Networks, Operating Systems, Database Management Systems, and Artificial Intelligence."
+          },
+          {
+            id: "deg-2",
+            degree: "HSC (Vocational) – Computer Operations and Maintenance",
+            institution: "Feni Government Technical School and College",
+            period: "2015 – 2017",
+            details: "Specialized vocational training in PC hardware architecture, operating systems, office productivity suites, and foundational networking."
+          }
+        ],
+        projects: [
+          {
+            id: "proj-1",
+            title: "Smart Study Notes Keyword Extractor",
+            tech: "Python • NLP • Text Processing",
+            description: "Built an automated Python utility using Natural Language Processing techniques to parse academic lecture notes and extract high-priority revision keywords and summaries."
+          },
+          {
+            id: "proj-2",
+            title: "IPv4 Subnet & IP Address Calculator",
+            tech: "C++ / Python • Computer Networking",
+            description: "Developed a network engineering tool that computes network IDs, broadcast addresses, usable host ranges, and CIDR subnet masks for LAN planning."
+          }
+        ],
+        certificates: [
+          {
+            id: "cert-1",
+            title: "Artificial Intelligence & Machine Learning Foundations",
+            issuer: "Professional Online Certification",
+            year: "2025"
+          },
+          {
+            id: "cert-2",
+            title: "Data Analytics & Business Intelligence Simulation",
+            issuer: "Forage / Industry Simulation",
+            year: "2024"
+          },
+          {
+            id: "cert-3",
+            title: "Cybersecurity & Network Defense Fundamentals",
+            issuer: "Cisco / Technical Workshop",
+            year: "2024"
+          }
+        ]
+      },
+      gallery: [
+        {
+          id: "gal-1",
+          title: "Corporate Workspace & IT Operations",
+          category: "Professional Photos",
+          image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+          caption: "Managing daily digital operations and import documentation workflows."
+        },
+        {
+          id: "gal-2",
+          title: "Server Rack & LAN Infrastructure Setup",
+          category: "Office Activities",
+          image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+          caption: "Structured cabling, router configuration, and local server maintenance at Five Star Fruits Agency."
+        },
+        {
+          id: "gal-3",
+          title: "Fresh Fruit Import Supply Chain & Logistics",
+          category: "Business Activities",
+          image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+          caption: "Coordinating refrigerated container shipments and cold-storage inventory distribution."
+        },
+        {
+          id: "gal-4",
+          title: "CSE Academic Milestone & Tech Seminar",
+          category: "Achievements",
+          image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+          caption: "Presenting technical project findings during Computer Science & Engineering coursework at Feni University."
+        }
+      ],
+      blogs: [
+        {
+          id: "blog-1",
+          title: "Key Checklist for Smooth L/C Opening & Perishable Fruit Imports in Bangladesh",
+          category: "Import Business Experience",
+          date: "November 18, 2026",
+          readTime: "4 min read",
+          excerpt: "Importing fresh fruits from China and South Africa requires strict synchronization between banking L/C terms, phytosanitary certificates, and port clearance.",
+          content: "Importing perishable goods such as fresh apples, oranges, and mandarins into Bangladesh demands zero-margin accuracy in documentation. Even a minor discrepancy in a Bill of Lading or Commercial Invoice can delay customs clearance at Chittagong Port, risking cold-chain integrity.\n\n1. Proforma Invoice (PI) Verification: Always verify HS Codes, port of discharge, and shipment validity dates before submitting the L/C application to your commercial bank.\n2. Phytosanitary & Origin Certificates: Ensure the exporter provides an authentic Phytosanitary Certificate matching the exact carton count and net weight.\n3. Pre-Arrival C&F Coordination: Share scanned copies of shipping documents with your C&F agent at least 5 days before vessel arrival so duty assessment begins immediately."
+        },
+        {
+          id: "blog-2",
+          title: "Securing Small & Medium Office Networks with Windows Server & Active Directory",
+          category: "IT Tips",
+          date: "October 05, 2026",
+          readTime: "5 min read",
+          excerpt: "How implementing centralized Active Directory policies and structured VLANs protects financial and accounting data in growing businesses.",
+          content: "Many growing trading companies rely on shared folders and standalone Windows PCs without centralized access control. When handling sensitive banking and import ledgers, this creates significant operational risk.\n\nBy deploying Windows Server with Active Directory Domain Services (AD DS), administrators can enforce strong password policies, restrict unauthorized USB storage devices via Group Policy Objects (GPO), and assign role-based permissions to shared accounting directories. Combined with scheduled automated backups, downtime drops dramatically."
+        },
+        {
+          id: "blog-3",
+          title: "Why Combining Technical IT Skills with Business Operations Creates a Career Edge",
+          category: "Career Development",
+          date: "August 22, 2026",
+          readTime: "3 min read",
+          excerpt: "Reflections on transitioning from pure IT administration to coordinating international trade accounts while completing a CSE degree.",
+          content: "Modern businesses no longer operate in silos. Accounting teams depend on ERP databases, logistics teams rely on real-time container tracking APIs, and management needs automated Excel and Python dashboards.\n\nHaving a background in Computer Science alongside hands-on commercial import experience allows me to bridge the gap between technical problem-solving and business execution—automating repetitive reconciliation tasks while ensuring compliance with international trade standards."
+        },
+        {
+          id: "blog-4",
+          title: "Practical Python Automation for Daily Office Reporting & Keyword Extraction",
+          category: "Technology",
+          date: "July 10, 2026",
+          readTime: "4 min read",
+          excerpt: "Using lightweight Python scripts to clean spreadsheet data and extract structured insights from lengthy text documents.",
+          content: "Whether you are summarizing academic lecture notes or reconciling supplier packing lists, Python offers clean libraries like pandas and NLTK that turn hours of manual review into seconds of execution. Starting with small, practical scripts is the best way for students and professionals to master applied software engineering."
+        }
+      ],
+      contact: {
+        email: "emamhossain.cse@gmail.com",
+        phone: "+880 1800-000000",
+        whatsapp: "+880 1800-000000",
+        linkedin: "https://linkedin.com/in/md-emam-hossain",
+        facebook: "https://facebook.com/emembd.info",
+        facebookHandle: "@emembd.info",
+        address: "Feni Sadar, Feni, Bangladesh"
+      },
+      inboxMessages: [
+        {
+          id: "msg-sample-1",
+          name: "Tanvir Ahmed",
+          email: "tanvir.trade@example.com",
+          subject: "Import Logistics & IT Consultation",
+          message: "Hello Emam, impressed by your dual expertise in IT infrastructure and fruit import documentation. Would love to connect!",
+          date: "2026-12-03 10:30 AM"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "emam_portfolio_cms_v1";
+    let siteData = loadSiteData();
+    let currentPage = "home";
+    let isAdminAuthenticated = sessionStorage.getItem("emam_admin_auth") === "true";
+    let adminActiveTab = "home";
+    let activeGalleryFilter = "All";
+    let activeBlogFilter = "All";
+
+    function loadSiteData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // Merge with defaults to prevent missing keys
+          return {
+            ...DEFAULT_SITE_DATA,
+            ...parsed,
+            appearance: { ...DEFAULT_SITE_DATA.appearance, ...(parsed.appearance || {}) },
+            home: { ...DEFAULT_SITE_DATA.home, ...(parsed.home || {}) },
+            about: { ...DEFAULT_SITE_DATA.about, ...(parsed.about || {}) },
+            skills: { ...DEFAULT_SITE_DATA.skills, ...(parsed.skills || {}) },
+            education: { ...DEFAULT_SITE_DATA.education, ...(parsed.education || {}) },
+            contact: { ...DEFAULT_SITE_DATA.contact, ...(parsed.contact || {}) }
+          };
+        }
+      } catch (e) {
+        console.error("Error loading saved site data:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+    }
+
+    function saveSiteData(showNotification = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+        renderNavigation();
+        updateBrandHeader();
+        if (showNotification) {
+          showToast("Changes saved & published to live website!", "success");
+        }
+      } catch (e) {
+        showToast("Storage limit reached. Try using smaller image URLs.", "error");
+      }
+    }
+
+    // =========================================================================
+    // THEME & APPEARANCE ENGINE (BG, Accent Color, Font, Shape)
+    // =========================================================================
+    const BG_THEMES = {
+      light: {
+        "--bg-primary": "#f8fafc",
+        "--bg-secondary": "#ffffff",
+        "--bg-subtle": "#f1f5f9",
+        "--text-primary": "#0f172a",
+        "--text-secondary": "#475569",
+        "--text-muted": "#64748b",
+        "--border-color": "#e2e8f0"
+      },
+      ivory: {
+        "--bg-primary": "#faf7f2",
+        "--bg-secondary": "#ffffff",
+        "--bg-subtle": "#f3ede2",
+        "--text-primary": "#1c1917",
+        "--text-secondary": "#57534e",
+        "--text-muted": "#78716c",
+        "--border-color": "#e7e0d4"
+      },
+      dark: {
+        "--bg-primary": "#0b1120",
+        "--bg-secondary": "#131c31",
+        "--bg-subtle": "#1e293b",
+        "--text-primary": "#f8fafc",
+        "--text-secondary": "#cbd5e1",
+        "--text-muted": "#94a3b8",
+        "--border-color": "#263349"
+      },
+      navy: {
+        "--bg-primary": "#060e1f",
+        "--bg-secondary": "#0d1b36",
+        "--bg-subtle": "#152647",
+        "--text-primary": "#f1f5f9",
+        "--text-secondary": "#cbd5e1",
+        "--text-muted": "#94a3b8",
+        "--border-color": "#1e355e"
+      }
+    };
+
+    const ACCENT_THEMES = {
+      emerald: { "--accent": "#059669", "--accent-hover": "#047857", "--accent-soft": "rgba(5, 150, 105, 0.12)" },
+      blue:    { "--accent": "#2563eb", "--accent-hover": "#1d4ed8", "--accent-soft": "rgba(37, 99, 235, 0.12)" },
+      indigo:  { "--accent": "#4f46e5", "--accent-hover": "#4338ca", "--accent-soft": "rgba(79, 70, 229, 0.12)" },
+      amber:   { "--accent": "#d97706", "--accent-hover": "#b45309", "--accent-soft": "rgba(217, 119, 6, 0.12)" },
+      teal:    { "--accent": "#0d9488", "--accent-hover": "#0f766e", "--accent-soft": "rgba(13, 148, 136, 0.12)" },
+      rose:    { "--accent": "#e11d48", "--accent-hover": "#be123c", "--accent-soft": "rgba(225, 29, 72, 0.12)" }
+    };
+
+    const FONT_THEMES = {
+      jakarta: "'Plus Jakarta Sans', sans-serif",
+      inter: "'Inter', sans-serif",
+      playfair: "'Playfair Display', serif",
+      mono: "'Roboto Mono', monospace"
+    };
+
+    const SHAPE_THEMES = {
+      rounded: { "--radius-card": "1rem", "--radius-btn": "0.65rem", "--radius-badge": "9999px" },
+      sharp:   { "--radius-card": "0.15rem", "--radius-btn": "0.15rem", "--radius-badge": "0.15rem" },
+      pill:    { "--radius-card": "1.75rem", "--radius-btn": "9999px", "--radius-badge": "9999px" }
+    };
+
+    function applyAppearance() {
+      const root = document.documentElement;
+      const app = siteData.appearance;
+
+      const bgVars = BG_THEMES[app.bg] || BG_THEMES.light;
+      Object.entries(bgVars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+      const accVars = ACCENT_THEMES[app.accent] || ACCENT_THEMES.emerald;
+      Object.entries(accVars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+      root.style.setProperty("--font-main", FONT_THEMES[app.font] || FONT_THEMES.jakarta);
+
+      const shpVars = SHAPE_THEMES[app.shape] || SHAPE_THEMES.rounded;
+      Object.entries(shpVars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+      // Highlight active swatches in drawer
+      document.querySelectorAll(".bg-option").forEach(el => {
+        el.classList.toggle("accent-border", el.dataset.bg === app.bg);
+      });
+      document.querySelectorAll(".accent-swatch").forEach(el => {
+        el.style.ringColor = el.dataset.accent === app.accent ? "var(--text-primary)" : "transparent";
+        el.classList.toggle("scale-110", el.dataset.accent === app.accent);
+      });
+      document.querySelectorAll(".font-option").forEach(el => {
+        el.classList.toggle("accent-border", el.dataset.font === app.font);
+      });
+      document.querySelectorAll(".shape-option").forEach(el => {
+        el.classList.toggle("accent-border", el.dataset.shape === app.shape);
+      });
+    }
+
+    function updateAppearance(key, value) {
+      siteData.appearance[key] = value;
+      applyAppearance();
+      saveSiteData(false);
+    }
+
+    function resetAppearance() {
+      siteData.appearance = { ...DEFAULT_SITE_DATA.appearance };
+      applyAppearance();
+      saveSiteData(true);
+    }
+
+    function toggleThemeDrawer() {
+      const drawer = document.getElementById("theme-drawer");
+      drawer.classList.toggle("translate-x-full");
+    }
+
+    // =========================================================================
+    // NAVIGATION & ROUTING
+    // =========================================================================
+    function renderNavigation() {
+      const desktopNav = document.getElementById("desktop-nav");
+      const mobileLinks = document.getElementById("mobile-nav-links");
+      const visibleMenus = siteData.menuConfig.filter(m => m.visible);
+
+      desktopNav.innerHTML = visibleMenus.map(item => {
+        const isActive = currentPage === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')"
+            class="px-3 py-2 text-xs font-semibold transition flex items-center gap-1.5 ${isActive ? 'theme-btn-primary shadow-sm' : 'text-sec hover:text-current hover:bg-slate-500/10'}"
+            style="border-radius: var(--radius-btn);">
+            <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      mobileLinks.innerHTML = visibleMenus.map(item => {
+        const isActive = currentPage === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}'); toggleMobileMenu(true);"
+            class="w-full px-3.5 py-2.5 text-sm font-semibold text-left flex items-center gap-2.5 ${isActive ? 'theme-btn-primary' : 'text-sec hover:bg-slate-500/10'}"
+            style="border-radius: var(--radius-btn);">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const adminBtn = document.getElementById("header-admin-btn");
+      const adminLbl = document.getElementById("header-admin-label");
+      if (currentPage === "admin") {
+        adminBtn.className = "p-2.5 theme-btn-primary flex items-center gap-1.5 text-xs font-semibold";
+      } else {
+        adminBtn.className = "p-2.5 theme-btn-outline flex items-center gap-1.5 text-xs font-semibold";
+      }
+      adminLbl.textContent = isAdminAuthenticated ? "Dashboard" : "Admin Login";
+
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu(forceClose = false) {
+      const drawer = document.getElementById("mobile-nav-drawer");
+      if (forceClose) {
+        drawer.classList.add("hidden");
+      } else {
+        drawer.classList.toggle("hidden");
+      }
+    }
+
+    function updateBrandHeader() {
+      document.getElementById("nav-brand-name").textContent = siteData.home.fullName;
+      document.getElementById("nav-brand-role").textContent = siteData.home.currentJobTitle;
+      document.getElementById("footer-name").textContent = siteData.home.fullName;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+    }
+
+    function navigateTo(pageId) {
+      // Check if page is hidden by admin (except home & admin)
+      const menuObj = siteData.menuConfig.find(m => m.id === pageId);
+      if (menuObj && !menuObj.visible && pageId !== "admin") {
+        pageId = "home";
+      }
+
+      currentPage = pageId;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderNavigation();
+      renderCurrentPage();
+    }
+
+    // =========================================================================
+    // PAGE RENDERERS
+    // =========================================================================
+    function renderCurrentPage() {
+      const main = document.getElementById("app-main");
+      main.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.className = "page-enter";
+
+      switch (currentPage) {
+        case "home":
+          wrapper.innerHTML = renderHomePage();
+          break;
+        case "about":
+          wrapper.innerHTML = renderAboutPage();
+          break;
+        case "experience":
+          wrapper.innerHTML = renderExperiencePage();
+          break;
+        case "skills":
+          wrapper.innerHTML = renderSkillsPage();
+          break;
+        case "education":
+          wrapper.innerHTML = renderEducationPage();
+          break;
+        case "gallery":
+          wrapper.innerHTML = renderGalleryPage();
+          break;
+        case "blog":
+          wrapper.innerHTML = renderBlogPage();
+          break;
+        case "contact":
+          wrapper.innerHTML = renderContactPage();
+          break;
+        case "admin":
+          wrapper.innerHTML = renderAdminPage();
+          break;
+        default:
+          wrapper.innerHTML = renderHomePage();
+      }
+
+      main.appendChild(wrapper);
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. HOME PAGE
+    // -------------------------------------------------------------------------
+    function renderHomePage() {
+      const h = siteData.home;
+      return `
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-4 lg:py-8">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase theme-badge">
+              <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+              ${escapeHtml(h.greeting)}
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+              ${escapeHtml(h.fullName)}
+            </h1>
+
+            <div class="text-lg sm:text-xl font-bold accent-text flex items-center gap-2.5">
+              <i data-lucide="briefcase" class="w-5 h-5 shrink-0"></i>
+              <span>${escapeHtml(h.currentJobTitle)}</span>
+            </div>
+
+            <p class="text-base sm:text-lg font-medium text-sec leading-relaxed">
+              ${escapeHtml(h.introTagline)}
+            </p>
+
+            <div class="theme-card p-5 sm:p-6 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-mut mb-2">Career Summary</div>
+              <p class="text-sm sm:text-base text-sec leading-relaxed">
+                ${escapeHtml(h.careerSummary)}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <button onclick="openCVModal()" class="px-6 py-3.5 theme-btn-primary font-bold text-sm shadow-md flex items-center gap-2.5">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Download CV / Resume
+              </button>
+              <button onclick="navigateTo('experience')" class="px-6 py-3.5 theme-btn-outline font-bold text-sm flex items-center gap-2">
+                <span>View Experience</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="navigateTo('contact')" class="px-5 py-3.5 theme-btn-outline font-semibold text-sm flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Contact Me</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-md">
+              <div class="absolute -inset-3 rounded-3xl opacity-20 blur-xl accent-bg"></div>
+              <div class="relative theme-card p-4 shadow-xl">
+                <div class="aspect-[4/4] overflow-hidden" style="border-radius: calc(var(--radius-card) * 0.85);">
+                  <img src="${escapeHtml(h.profileImage)}"
+                    onerror="this.src='https://placehold.co/600x600/0f172a/ffffff?text=Md.+Emam+Hossain'"
+                    alt="${escapeHtml(h.fullName)}"
+                    class="w-full h-full object-cover object-center" />
+                </div>
+                <div class="mt-4 flex items-center justify-between px-2">
+                  <div>
+                    <div class="font-bold text-base">${escapeHtml(h.fullName)}</div>
+                    <div class="text-xs text-mut flex items-center gap-1 mt-0.5">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 accent-text"></i>
+                      ${escapeHtml(siteData.about.currentLocation)}
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 text-xs font-bold theme-badge">Available</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Career Highlights Bar -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          ${h.highlights.map(item => `
+            <div class="theme-card p-5 text-center sm:text-left shadow-sm">
+              <div class="text-xl sm:text-2xl font-extrabold accent-text">${escapeHtml(item.value)}</div>
+              <div class="text-xs font-semibold text-mut uppercase tracking-wider mt-1">${escapeHtml(item.label)}</div>
+            </div>
+          `).join("")}
+        </section>
+
+        <!-- Quick Navigation Cards -->
+        <section class="mt-12">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold">Explore Portfolio Sections</h2>
+            <span class="text-xs text-mut">Click any card to open page</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="navigateTo('about')" class="theme-card p-5 cursor-pointer hover:border-emerald-500 group">
+              <div class="w-10 h-10 theme-badge flex items-center justify-center mb-3">
+                <i data-lucide="user-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base group-hover:underline">About Me</h3>
+              <p class="text-xs text-sec mt-1.5">Personal profile, nationality, location & career objective.</p>
+            </div>
+            <div onclick="navigateTo('skills')" class="theme-card p-5 cursor-pointer hover:border-emerald-500 group">
+              <div class="w-10 h-10 theme-badge flex items-center justify-center mb-3">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base group-hover:underline">Dual-Domain Skills</h3>
+              <p class="text-xs text-sec mt-1.5">IT Systems, Windows Server & International Import Operations.</p>
+            </div>
+            <div onclick="navigateTo('education')" class="theme-card p-5 cursor-pointer hover:border-emerald-500 group">
+              <div class="w-10 h-10 theme-badge flex items-center justify-center mb-3">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base group-hover:underline">Education & Projects</h3>
+              <p class="text-xs text-sec mt-1.5">B.Sc. in CSE at Feni University, Python & Networking projects.</p>
+            </div>
+            <div onclick="navigateTo('blog')" class="theme-card p-5 cursor-pointer hover:border-emerald-500 group">
+              <div class="w-10 h-10 theme-badge flex items-center justify-center mb-3">
+                <i data-lucide="newspaper" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-base group-hover:underline">Blog & Articles</h3>
+              <p class="text-xs text-sec mt-1.5">Insights on Import L/C documentation, IT tips & career growth.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. ABOUT ME PAGE
+    // -------------------------------------------------------------------------
+    function renderAboutPage() {
+      const a = siteData.about;
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Biography & Profile</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">About Me</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">Personal background, professional vision, and core values.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Personal Info Card -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="theme-card p-6 shadow-sm space-y-5">
+                <div class="flex items-center gap-4">
+                  <img src="${escapeHtml(siteData.home.profileImage)}"
+                    onerror="this.src='https://placehold.co/200x200/0f172a/ffffff?text=EH'"
+                    class="w-16 h-16 rounded-full object-cover border-2 accent-border" />
+                  <div>
+                    <h2 class="font-bold text-lg">${escapeHtml(a.fullName)}</h2>
+                    <p class="text-xs accent-text font-semibold">${escapeHtml(siteData.home.currentJobTitle)}</p>
+                  </div>
+                </div>
+
+                <div class="divide-y border-thm text-sm">
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Full Name</span>
+                    <span class="font-bold text-right">${escapeHtml(a.fullName)}</span>
+                  </div>
+                  ${a.showDob ? `
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Date of Birth</span>
+                    <span class="font-semibold text-right">${escapeHtml(a.dob)}</span>
+                  </div>` : ""}
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Nationality</span>
+                    <span class="font-semibold text-right">${escapeHtml(a.nationality)}</span>
+                  </div>
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Current Location</span>
+                    <span class="font-semibold text-right">${escapeHtml(a.currentLocation)}</span>
+                  </div>
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Organization</span>
+                    <span class="font-semibold text-right">Five Star Fruits Agency</span>
+                  </div>
+                  <div class="py-3 flex justify-between gap-4">
+                    <span class="text-mut font-medium">Education</span>
+                    <span class="font-semibold text-right">B.Sc. in CSE (Feni University)</span>
+                  </div>
+                </div>
+
+                <button onclick="openCVModal()" class="w-full py-3 theme-btn-primary text-xs font-bold flex items-center justify-center gap-2">
+                  <i data-lucide="file-text" class="w-4 h-4"></i> Open Printable CV
+                </button>
+              </div>
+            </div>
+
+            <!-- Career Objective & Personal Introduction -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="theme-card p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <div class="w-9 h-9 theme-badge flex items-center justify-center">
+                    <i data-lucide="target" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-xl font-bold">Career Objective</h3>
+                </div>
+                <p class="text-sec leading-relaxed text-sm sm:text-base">
+                  ${escapeHtml(a.careerObjective)}
+                </p>
+              </div>
+
+              <div class="theme-card p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <div class="w-9 h-9 theme-badge flex items-center justify-center">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-xl font-bold">Personal Introduction</h3>
+                </div>
+                <p class="text-sec leading-relaxed text-sm sm:text-base whitespace-pre-line">
+                  ${escapeHtml(a.personalIntro)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. EXPERIENCE & CAREER PAGE
+    // -------------------------------------------------------------------------
+    function renderExperiencePage() {
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Career Progression</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Experience & Career</h1>
+              <p class="text-sec text-sm sm:text-base mt-1">Five Star Fruits Agency — Enterprise IT Leadership & Global Import Coordination.</p>
+            </div>
+            <button onclick="openCVModal()" class="px-4 py-2.5 theme-btn-outline text-xs font-bold flex items-center gap-2 self-start">
+              <i data-lucide="download" class="w-4 h-4"></i> Download Career CV
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            ${siteData.experience.map((exp, idx) => `
+              <div class="theme-card p-6 sm:p-8 shadow-sm relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-thm">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h2 class="text-xl sm:text-2xl font-bold">${escapeHtml(exp.role)}</h2>
+                      ${idx === 0 ? '<span class="px-2.5 py-0.5 text-xs font-bold theme-badge">Current Role</span>' : ''}
+                    </div>
+                    <div class="text-sm font-semibold accent-text mt-1 flex items-center gap-2">
+                      <i data-lucide="building-2" class="w-4 h-4"></i>
+                      <span>${escapeHtml(exp.company)} • ${escapeHtml(exp.location)}</span>
+                    </div>
+                  </div>
+                  <div class="text-left md:text-right">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold theme-subtle">
+                      <i data-lucide="calendar" class="w-3.5 h-3.5 accent-text"></i>
+                      ${escapeHtml(exp.period)}
+                    </span>
+                  </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-sec mt-4 font-medium">
+                  ${escapeHtml(exp.summary)}
+                </p>
+
+                <div class="mt-5">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-mut mb-3">Key Job Responsibilities & Achievements</h3>
+                  <ul class="space-y-2.5">
+                    ${exp.responsibilities.map(item => `
+                      <li class="flex items-start gap-3 text-sm text-sec">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+                        <span>${escapeHtml(item)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. SKILLS PAGE (2 Specialized Pillars)
+    // -------------------------------------------------------------------------
+    function renderSkillsPage() {
+      const s = siteData.skills;
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Core Competencies</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Professional Skills</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">A specialized combination of Enterprise IT Administration and International Import Operations.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Pillar 1: IT & Technical Skills -->
+            <div class="theme-card p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-3 pb-4 border-b border-thm mb-6">
+                <div class="w-11 h-11 theme-btn-primary flex items-center justify-center">
+                  <i data-lucide="server" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="text-xl font-bold">1. IT & Technical Skills</h2>
+                  <p class="text-xs text-mut">Systems Administration, Networking & Hardware Support</p>
+                </div>
+              </div>
+
+              <div class="space-y-5">
+                ${s.itSkills.map(skill => `
+                  <div>
+                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                      <span>${escapeHtml(skill.name)}</span>
+                      <span class="accent-text font-bold">${skill.level}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                      <div class="h-full accent-bg rounded-full transition-all duration-500" style="width: ${skill.level}%;"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Pillar 2: Import & Business Operations -->
+            <div class="theme-card p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center gap-3 pb-4 border-b border-thm mb-6">
+                <div class="w-11 h-11 theme-btn-primary flex items-center justify-center">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h2 class="text-xl font-bold">2. Import & Business Operations</h2>
+                  <p class="text-xs text-mut">Trade Finance, L/C Banking & Supply Chain Compliance</p>
+                </div>
+              </div>
+
+              <div class="space-y-5">
+                ${s.businessSkills.map(skill => `
+                  <div>
+                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                      <span>${escapeHtml(skill.name)}</span>
+                      <span class="accent-text font-bold">${skill.level}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+                      <div class="h-full accent-bg rounded-full transition-all duration-500" style="width: ${skill.level}%;"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. EDUCATION, ACADEMIC PROJECTS & CERTIFICATES PAGE
+    // -------------------------------------------------------------------------
+    function renderEducationPage() {
+      const ed = siteData.education;
+      return `
+        <div class="space-y-10">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Academic Background</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Education, Projects & Achievements</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">Formal Computer Science education, technical engineering projects, and industry certifications.</p>
+          </div>
+
+          <!-- Degrees -->
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="graduation-cap" class="w-5 h-5 accent-text"></i>
+              <span>Academic Qualifications</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${ed.degrees.map(deg => `
+                <div class="theme-card p-6 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <span class="inline-block px-3 py-1 text-xs font-bold theme-badge mb-3">${escapeHtml(deg.period)}</span>
+                    <h3 class="text-lg font-bold">${escapeHtml(deg.degree)}</h3>
+                    <div class="text-sm font-semibold accent-text mt-1">${escapeHtml(deg.institution)}</div>
+                    <p class="text-sm text-sec mt-3 leading-relaxed">${escapeHtml(deg.details)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Academic Projects -->
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="code-2" class="w-5 h-5 accent-text"></i>
+              <span>Academic & Technical Projects</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${ed.projects.map(proj => `
+                <div class="theme-card p-6 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <h3 class="text-lg font-bold">${escapeHtml(proj.title)}</h3>
+                    <i data-lucide="folder-git-2" class="w-5 h-5 accent-text shrink-0"></i>
+                  </div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-mut mb-3">${escapeHtml(proj.tech)}</div>
+                  <p class="text-sm text-sec leading-relaxed">${escapeHtml(proj.description)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Certificates & Achievements -->
+          <section class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 accent-text"></i>
+              <span>Certificates & Achievements</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${ed.certificates.map(cert => `
+                <div class="theme-card p-5 shadow-sm flex items-start gap-3.5">
+                  <div class="w-10 h-10 theme-badge flex items-center justify-center shrink-0">
+                    <i data-lucide="badge-check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm leading-snug">${escapeHtml(cert.title)}</h4>
+                    <div class="text-xs text-mut mt-1">${escapeHtml(cert.issuer)} • <span class="font-semibold accent-text">${escapeHtml(cert.year)}</span></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. PHOTO GALLERY PAGE
+    // -------------------------------------------------------------------------
+    function renderGalleryPage() {
+      const categories = ["All", "Professional Photos", "Office Activities", "Business Activities", "Achievements"];
+      const filtered = activeGalleryFilter === "All"
+        ? siteData.gallery
+        : siteData.gallery.filter(g => g.category === activeGalleryFilter);
+
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Visual Archive</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Photo Gallery</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">Moments from professional milestones, IT infrastructure setups, import logistics, and academic events.</p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${categories.map(cat => `
+              <button onclick="setGalleryFilter('${cat}')"
+                class="px-4 py-2 text-xs font-bold transition ${activeGalleryFilter === cat ? 'theme-btn-primary' : 'theme-btn-outline'}">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Gallery Grid -->
+          ${filtered.length === 0 ? `
+            <div class="theme-card p-12 text-center text-mut">No photos found in this category.</div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map(item => `
+                <div onclick="openGalleryLightbox('${item.id}')" class="theme-card overflow-hidden shadow-sm cursor-pointer group">
+                  <div class="aspect-[16/10] overflow-hidden relative">
+                    <img src="${escapeHtml(item.image)}"
+                      onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=Gallery+Image'"
+                      alt="${escapeHtml(item.title)}"
+                      class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <span class="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-bold bg-slate-950/75 text-white rounded-full backdrop-blur-sm">
+                      ${escapeHtml(item.category)}
+                    </span>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="font-bold text-base group-hover:underline">${escapeHtml(item.title)}</h3>
+                    <p class="text-xs text-sec mt-1 line-clamp-2">${escapeHtml(item.caption)}</p>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setGalleryFilter(cat) {
+      activeGalleryFilter = cat;
+      renderCurrentPage();
+    }
+
+    function openGalleryLightbox(id) {
+      const item = siteData.gallery.find(g => g.id === id);
+      if (!item) return;
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 text-xs font-bold theme-badge">${escapeHtml(item.category)}</span>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-500/10">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <img src="${escapeHtml(item.image)}" onerror="this.src='https://placehold.co/900x600/1e293b/ffffff?text=Photo'" class="w-full max-h-[60vh] object-contain rounded-xl bg-black/5" />
+          <div>
+            <h3 class="text-xl font-bold">${escapeHtml(item.title)}</h3>
+            <p class="text-sm text-sec mt-1">${escapeHtml(item.caption)}</p>
+          </div>
+        </div>
+      `);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. BLOG & ARTICLES PAGE
+    // -------------------------------------------------------------------------
+    function renderBlogPage() {
+      const categories = ["All", "Import Business Experience", "Technology", "IT Tips", "Career Development"];
+      const filtered = activeBlogFilter === "All"
+        ? siteData.blogs
+        : siteData.blogs.filter(b => b.category === activeBlogFilter);
+
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Knowledge & Publications</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Blog & Articles</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">Practical articles on international fruit import operations, IT infrastructure, and career development.</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-2">
+            ${categories.map(cat => `
+              <button onclick="setBlogFilter('${cat}')"
+                class="px-4 py-2 text-xs font-bold transition ${activeBlogFilter === cat ? 'theme-btn-primary' : 'theme-btn-outline'}">
+                ${cat}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Articles Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${filtered.map(post => `
+              <article class="theme-card p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs mb-3">
+                    <span class="px-2.5 py-1 font-bold theme-badge">${escapeHtml(post.category)}</span>
+                    <span class="text-mut">${escapeHtml(post.date)} • ${escapeHtml(post.readTime || '4 min read')}</span>
+                  </div>
+                  <h2 class="text-xl font-bold leading-snug hover:underline cursor-pointer" onclick="openBlogReader('${post.id}')">
+                    ${escapeHtml(post.title)}
+                  </h2>
+                  <p class="text-sm text-sec mt-3 leading-relaxed">
+                    ${escapeHtml(post.excerpt)}
+                  </p>
+                </div>
+                <div class="pt-5 mt-5 border-t border-thm flex items-center justify-between">
+                  <span class="text-xs font-semibold text-mut">By ${escapeHtml(siteData.home.fullName)}</span>
+                  <button onclick="openBlogReader('${post.id}')" class="text-xs font-bold accent-text flex items-center gap-1 hover:underline">
+                    Read Full Article <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setBlogFilter(cat) {
+      activeBlogFilter = cat;
+      renderCurrentPage();
+    }
+
+    function openBlogReader(id) {
+      const post = siteData.blogs.find(b => b.id === id);
+      if (!post) return;
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-thm pb-4">
+            <span class="px-3 py-1 text-xs font-bold theme-badge">${escapeHtml(post.category)}</span>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-500/10">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">${escapeHtml(post.title)}</h2>
+            <div class="text-xs text-mut mt-2">
+              Published on ${escapeHtml(post.date)} by <strong>${escapeHtml(siteData.home.fullName)}</strong>
+            </div>
+          </div>
+          <div class="text-sm sm:text-base text-sec leading-relaxed whitespace-pre-line border-t border-thm pt-4">
+            ${escapeHtml(post.content)}
+          </div>
+        </div>
+      `);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. CONTACT PAGE
+    // -------------------------------------------------------------------------
+    function renderContactPage() {
+      const c = siteData.contact;
+      return `
+        <div class="space-y-8">
+          <div class="border-b border-thm pb-5">
+            <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider theme-badge">Get In Touch</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Contact & Connect</h1>
+            <p class="text-sec text-sm sm:text-base mt-1">Reach out for import business coordination, IT consulting, or professional networking.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Direct Channels -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="theme-card p-6 shadow-sm space-y-4">
+                <h2 class="text-lg font-bold">Direct Contact Details</h2>
+
+                <a href="mailto:${escapeHtml(c.email)}" class="flex items-center gap-3.5 p-3.5 theme-subtle hover:border-emerald-500 transition">
+                  <div class="w-10 h-10 theme-btn-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="overflow-hidden">
+                    <div class="text-xs text-mut">Professional Email</div>
+                    <div class="text-sm font-bold truncate">${escapeHtml(c.email)}</div>
+                  </div>
+                </a>
+
+                <a href="tel:${escapeHtml(c.phone)}" class="flex items-center gap-3.5 p-3.5 theme-subtle hover:border-emerald-500 transition">
+                  <div class="w-10 h-10 theme-btn-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-mut">Phone / WhatsApp</div>
+                    <div class="text-sm font-bold">${escapeHtml(c.phone)}</div>
+                  </div>
+                </a>
+
+                <a href="${escapeHtml(c.linkedin)}" target="_blank" rel="noopener" class="flex items-center gap-3.5 p-3.5 theme-subtle hover:border-emerald-500 transition">
+                  <div class="w-10 h-10 theme-btn-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-mut">LinkedIn Profile</div>
+                    <div class="text-sm font-bold">Connect on LinkedIn</div>
+                  </div>
+                </a>
+
+                <a href="${escapeHtml(c.facebook)}" target="_blank" rel="noopener" class="flex items-center gap-3.5 p-3.5 theme-subtle hover:border-emerald-500 transition">
+                  <div class="w-10 h-10 theme-btn-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs text-mut">Facebook Page / Profile</div>
+                    <div class="text-sm font-bold">${escapeHtml(c.facebookHandle || '@emembd.info')}</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Contact Form -->
+            <div class="lg:col-span-7">
+              <form onsubmit="handleContactSubmit(event)" class="theme-card p-6 sm:p-8 shadow-sm space-y-5">
+                <h2 class="text-xl font-bold">Send a Direct Message</h2>
+                <p class="text-xs text-mut">Messages submitted here are delivered directly to the Admin Dashboard inbox.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">Your Name *</label>
+                    <input type="text" id="contact-name" required placeholder="Enter your full name"
+                      class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">Email Address *</label>
+                    <input type="email" id="contact-email" required placeholder="you@example.com"
+                      class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Subject *</label>
+                  <input type="text" id="contact-subject" required placeholder="e.g., Import Inquiry / IT Support / Collaboration"
+                    class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Message *</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Write your message here..."
+                    class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <button type="submit" class="px-6 py-3 theme-btn-primary text-sm font-bold flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const subject = document.getElementById("contact-subject").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
+
+      siteData.inboxMessages.unshift({
+        id: "msg-" + Date.now(),
+        name,
+        email,
+        subject,
+        message,
+        date: new Date().toLocaleString()
+      });
+      saveSiteData(false);
+      e.target.reset();
+      showToast("Thank you! Your message has been sent to Md. Emam Hossain.", "success");
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. PRIVATE ADMIN LOGIN & FULL CMS DASHBOARD
+    // -------------------------------------------------------------------------
+    function renderAdminPage() {
+      if (!isAdminAuthenticated) {
+        return `
+          <div class="max-w-md mx-auto py-8">
+            <div class="theme-card p-6 sm:p-8 shadow-xl space-y-6">
+              <div class="text-center space-y-2">
+                <div class="w-12 h-12 theme-btn-primary mx-auto flex items-center justify-center">
+                  <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold">Private Admin Login</h1>
+                <p class="text-xs text-mut">Restricted access for site owner to manage content, menus & appearance.</p>
+              </div>
+
+              <div class="p-3.5 theme-subtle text-xs space-y-1">
+                <div class="font-bold accent-text">Demo Login Credentials:</div>
+                <div>Username: <code class="font-mono font-bold">${escapeHtml(siteData.adminCredentials.username)}</code></div>
+                <div>Password: <code class="font-mono font-bold">${escapeHtml(siteData.adminCredentials.password)}</code></div>
+              </div>
+
+              <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Username</label>
+                  <input type="text" id="admin-user-input" required value="${escapeHtml(siteData.adminCredentials.username)}"
+                    class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">Password</label>
+                  <input type="password" id="admin-pass-input" required placeholder="Enter password"
+                    class="w-full px-3.5 py-2.5 text-sm border border-thm rounded-lg bg-transparent focus:outline-none focus:border-emerald-500" />
+                </div>
+                <button type="submit" class="w-full py-3 theme-btn-primary font-bold text-sm flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-4 h-4"></i> Login to Admin Dashboard
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      // Authenticated Admin Dashboard
+      const tabs = [
+        { id: "home", label: "1. Home & Profile", icon: "home" },
+        { id: "about", label: "2. About Me", icon: "user" },
+        { id: "experience", label: "3. Experience", icon: "briefcase" },
+        { id: "skills", label: "4. Skills", icon: "cpu" },
+        { id: "education", label: "5. Education & Projects", icon: "graduation-cap" },
+        { id: "gallery", label: "6. Photo Gallery", icon: "image" },
+        { id: "blog", label: "7. Blog & Articles", icon: "book-open" },
+        { id: "contact", label: "8. Contact & Inbox", icon: "mail" },
+        { id: "menus", label: "9. Menu Visibility & Security", icon: "sliders" }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <!-- Top Admin Header -->
+          <div class="theme-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 text-xs font-bold theme-badge">Admin Mode Active</span>
+                <span class="text-xs text-mut">All updates reflect immediately on your site</span>
+              </div>
+              <h1 class="text-2xl font-extrabold mt-1">Website Control Dashboard</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="exportSiteJSON()" class="px-3.5 py-2 theme-btn-outline text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Backup
+              </button>
+              <button onclick="resetAllSiteData()" class="px-3.5 py-2 theme-btn-outline text-xs font-bold text-rose-500 flex items-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Defaults
+              </button>
+              <button onclick="handleAdminLogout()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Layout: Sidebar Tabs + Editor Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-3 space-y-1.5">
+              ${tabs.map(t => `
+                <button onclick="switchAdminTab('${t.id}')"
+                  class="w-full px-4 py-3 text-left text-xs font-bold flex items-center justify-between transition ${adminActiveTab === t.id ? 'theme-btn-primary shadow-sm' : 'theme-card hover:border-emerald-500'}">
+                  <span class="flex items-center gap-2.5">
+                    <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                    ${t.label}
+                  </span>
+                  ${t.id === 'contact' && siteData.inboxMessages.length > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-white">${siteData.inboxMessages.length}</span>` : ''}
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="lg:col-span-9 theme-card p-6 sm:p-8 shadow-sm">
+              ${renderAdminTabContent()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("admin-user-input").value.trim();
+      const p = document.getElementById("admin-pass-input").value.trim();
+      if (u === siteData.adminCredentials.username && p === siteData.adminCredentials.password) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem("emam_admin_auth", "true");
+        showToast("Welcome back, Md. Emam Hossain!", "success");
+        renderNavigation();
+        renderCurrentPage();
+      } else {
+        showToast("Invalid username or password.", "error");
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem("emam_admin_auth");
+      showToast("Logged out of Admin Panel.", "info");
+      navigateTo("home");
+    }
+
+    function switchAdminTab(tabId) {
+      adminActiveTab = tabId;
+      renderCurrentPage();
+    }
+
+    function renderAdminTabContent() {
+      switch (adminActiveTab) {
+        case "home": {
+          const h = siteData.home;
+          return `
+            <form onsubmit="saveAdminHome(event)" class="space-y-5">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Edit Home & Hero Section</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Full Name</label>
+                  <input type="text" id="adm-home-name" value="${escapeHtml(h.fullName)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Current Job Title</label>
+                  <input type="text" id="adm-home-title" value="${escapeHtml(h.currentJobTitle)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Greeting Badge Text</label>
+                <input type="text" id="adm-home-greeting" value="${escapeHtml(h.greeting)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Professional Tagline</label>
+                <input type="text" id="adm-home-tagline" value="${escapeHtml(h.introTagline)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Profile Picture URL (or upload local image below)</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="adm-home-img" value="${escapeHtml(h.profileImage)}" class="flex-1 p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                  <label class="px-4 py-2.5 theme-btn-outline text-xs font-bold cursor-pointer text-center">
+                    Upload Photo
+                    <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Short Career Summary</label>
+                <textarea id="adm-home-summary" rows="4" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent">${escapeHtml(h.careerSummary)}</textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 theme-btn-primary text-sm font-bold">Save & Publish Home Section</button>
+            </form>
+          `;
+        }
+
+        case "about": {
+          const a = siteData.about;
+          return `
+            <form onsubmit="saveAdminAbout(event)" class="space-y-5">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Edit About Me Details</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Full Name</label>
+                  <input type="text" id="adm-about-name" value="${escapeHtml(a.fullName)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Date of Birth (Optional)</label>
+                  <input type="text" id="adm-about-dob" value="${escapeHtml(a.dob)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Nationality</label>
+                  <input type="text" id="adm-about-nat" value="${escapeHtml(a.nationality)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Current Location</label>
+                  <input type="text" id="adm-about-loc" value="${escapeHtml(a.currentLocation)}" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent" />
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input type="checkbox" id="adm-about-showdob" ${a.showDob ? "checked" : ""} class="w-4 h-4 accent-emerald-600" />
+                Show Date of Birth publicly on About Me page
+              </label>
+              <div>
+                <label class="block text-xs font-bold mb-1">Career Objective</label>
+                <textarea id="adm-about-obj" rows="3" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent">${escapeHtml(a.careerObjective)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">Personal Introduction</label>
+                <textarea id="adm-about-intro" rows="5" class="w-full p-2.5 text-sm border border-thm rounded-lg bg-transparent">${escapeHtml(a.personalIntro)}</textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 theme-btn-primary text-sm font-bold">Save & Publish About Me</button>
+            </form>
+          `;
+        }
+
+        case "experience": {
+          return `
+            <div class="space-y-6">
+              <div class="flex items-center justify-between border-b border-thm pb-3">
+                <h2 class="text-xl font-bold">Manage Experience & Career</h2>
+                <button onclick="addNewExperience()" class="px-3.5 py-2 theme-btn-primary text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Add Position
+                </button>
+              </div>
+              ${siteData.experience.map((exp, idx) => `
+                <div class="theme-subtle p-4 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold accent-text">Role #${idx + 1}</span>
+                    <button onclick="deleteExperience(${idx})" class="text-xs text-rose-500 font-bold hover:underline">Delete</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" value="${escapeHtml(exp.role)}" onchange="siteData.experience[${idx}].role = this.value" placeholder="Job Title" class="p-2 text-sm border border-thm rounded bg-transparent" />
+                    <input type="text" value="${escapeHtml(exp.company)}" onchange="siteData.experience[${idx}].company = this.value" placeholder="Company" class="p-2 text-sm border border-thm rounded bg-transparent" />
+                    <input type="text" value="${escapeHtml(exp.period)}" onchange="siteData.experience[${idx}].period = this.value" placeholder="Period" class="p-2 text-sm border border-thm rounded bg-transparent" />
+                    <input type="text" value="${escapeHtml(exp.location)}" onchange="siteData.experience[${idx}].location = this.value" placeholder="Location" class="p-2 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                  <textarea rows="2" onchange="siteData.experience[${idx}].summary = this.value" placeholder="Role Summary" class="w-full p-2 text-sm border border-thm rounded bg-transparent">${escapeHtml(exp.summary)}</textarea>
+                  <div>
+                    <label class="block text-[11px] font-bold text-mut mb-1">Responsibilities (One per line)</label>
+                    <textarea rows="4" onchange="siteData.experience[${idx}].responsibilities = this.value.split('\\n').filter(Boolean)" class="w-full p-2 text-xs border border-thm rounded bg-transparent">${escapeHtml(exp.responsibilities.join('\n'))}</textarea>
+                  </div>
+                </div>
+              `).join("")}
+              <button onclick="saveSiteData(true)" class="px-6 py-3 theme-btn-primary text-sm font-bold">Save & Publish Experience</button>
+            </div>
+          `;
+        }
+
+        case "skills": {
+          return `
+            <div class="space-y-6">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Manage Skills (IT & Import Operations)</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-sm">1. IT & Technical Skills</h3>
+                    <button onclick="addSkill('itSkills')" class="text-xs accent-text font-bold">+ Add Skill</button>
+                  </div>
+                  ${siteData.skills.itSkills.map((sk, i) => `
+                    <div class="flex items-center gap-2">
+                      <input type="text" value="${escapeHtml(sk.name)}" onchange="siteData.skills.itSkills[${i}].name = this.value" class="flex-1 p-2 text-xs border border-thm rounded bg-transparent" />
+                      <input type="number" min="1" max="100" value="${sk.level}" onchange="siteData.skills.itSkills[${i}].level = Number(this.value)" class="w-16 p-2 text-xs border border-thm rounded bg-transparent" />
+                      <button onclick="removeSkill('itSkills', ${i})" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-sm">2. Import & Business Operations</h3>
+                    <button onclick="addSkill('businessSkills')" class="text-xs accent-text font-bold">+ Add Skill</button>
+                  </div>
+                  ${siteData.skills.businessSkills.map((sk, i) => `
+                    <div class="flex items-center gap-2">
+                      <input type="text" value="${escapeHtml(sk.name)}" onchange="siteData.skills.businessSkills[${i}].name = this.value" class="flex-1 p-2 text-xs border border-thm rounded bg-transparent" />
+                      <input type="number" min="1" max="100" value="${sk.level}" onchange="siteData.skills.businessSkills[${i}].level = Number(this.value)" class="w-16 p-2 text-xs border border-thm rounded bg-transparent" />
+                      <button onclick="removeSkill('businessSkills', ${i})" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+              <button onclick="saveSiteData(true)" class="px-6 py-3 theme-btn-primary text-sm font-bold">Save & Publish Skills</button>
+            </div>
+          `;
+        }
+
+        case "education": {
+          return `
+            <div class="space-y-6">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Manage Education, Projects & Certificates</h2>
+              
+              <!-- Degrees -->
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-bold text-sm">Academic Degrees</h3>
+                  <button onclick="siteData.education.degrees.push({id:'deg-'+Date.now(), degree:'New Degree', institution:'Institution Name', period:'2026', details:'Details...'}); renderCurrentPage();" class="text-xs accent-text font-bold">+ Add Degree</button>
+                </div>
+                ${siteData.education.degrees.map((d, i) => `
+                  <div class="theme-subtle p-3.5 space-y-2">
+                    <div class="flex gap-2">
+                      <input type="text" value="${escapeHtml(d.degree)}" onchange="siteData.education.degrees[${i}].degree=this.value" class="flex-1 p-2 text-xs font-bold border border-thm rounded bg-transparent" />
+                      <button onclick="siteData.education.degrees.splice(${i},1); renderCurrentPage();" class="text-rose-500 text-xs font-bold">Remove</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <input type="text" value="${escapeHtml(d.institution)}" onchange="siteData.education.degrees[${i}].institution=this.value" class="p-2 text-xs border border-thm rounded bg-transparent" />
+                      <input type="text" value="${escapeHtml(d.period)}" onchange="siteData.education.degrees[${i}].period=this.value" class="p-2 text-xs border border-thm rounded bg-transparent" />
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Projects -->
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-bold text-sm">Academic Projects</h3>
+                  <button onclick="siteData.education.projects.push({id:'proj-'+Date.now(), title:'New Project', tech:'Python', description:'Project summary...'}); renderCurrentPage();" class="text-xs accent-text font-bold">+ Add Project</button>
+                </div>
+                ${siteData.education.projects.map((p, i) => `
+                  <div class="theme-subtle p-3.5 space-y-2">
+                    <div class="flex gap-2">
+                      <input type="text" value="${escapeHtml(p.title)}" onchange="siteData.education.projects[${i}].title=this.value" class="flex-1 p-2 text-xs font-bold border border-thm rounded bg-transparent" />
+                      <input type="text" value="${escapeHtml(p.tech)}" onchange="siteData.education.projects[${i}].tech=this.value" class="w-40 p-2 text-xs border border-thm rounded bg-transparent" />
+                      <button onclick="siteData.education.projects.splice(${i},1); renderCurrentPage();" class="text-rose-500 text-xs font-bold">Remove</button>
+                    </div>
+                    <textarea rows="2" onchange="siteData.education.projects[${i}].description=this.value" class="w-full p-2 text-xs border border-thm rounded bg-transparent">${escapeHtml(p.description)}</textarea>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Certificates -->
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-bold text-sm">Certificates & Achievements</h3>
+                  <button onclick="siteData.education.certificates.push({id:'cert-'+Date.now(), title:'New Certificate', issuer:'Issuer', year:'2026'}); renderCurrentPage();" class="text-xs accent-text font-bold">+ Add Certificate</button>
+                </div>
+                ${siteData.education.certificates.map((c, i) => `
+                  <div class="flex gap-2 items-center">
+                    <input type="text" value="${escapeHtml(c.title)}" onchange="siteData.education.certificates[${i}].title=this.value" class="flex-1 p-2 text-xs border border-thm rounded bg-transparent" />
+                    <input type="text" value="${escapeHtml(c.issuer)}" onchange="siteData.education.certificates[${i}].issuer=this.value" class="w-36 p-2 text-xs border border-thm rounded bg-transparent" />
+                    <input type="text" value="${escapeHtml(c.year)}" onchange="siteData.education.certificates[${i}].year=this.value" class="w-20 p-2 text-xs border border-thm rounded bg-transparent" />
+                    <button onclick="siteData.education.certificates.splice(${i},1); renderCurrentPage();" class="text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                `).join("")}
+              </div>
+
+              <button onclick="saveSiteData(true)" class="px-6 py-3 theme-btn-primary text-sm font-bold">Save & Publish Education</button>
+            </div>
+          `;
+        }
+
+        case "gallery": {
+          return `
+            <div class="space-y-6">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Manage Photo Gallery</h2>
+
+              <form onsubmit="addNewGalleryItem(event)" class="theme-subtle p-4 space-y-3">
+                <div class="text-xs font-bold accent-text uppercase">Add New Gallery Photo</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" id="gal-new-title" required placeholder="Photo Title" class="p-2.5 text-xs border border-thm rounded bg-transparent" />
+                  <select id="gal-new-cat" class="p-2.5 text-xs border border-thm rounded bg-transparent">
+                    <option value="Professional Photos">Professional Photos</option>
+                    <option value="Office Activities">Office Activities</option>
+                    <option value="Business Activities">Business Activities</option>
+                    <option value="Achievements">Achievements</option>
+                  </select>
+                </div>
+                <input type="text" id="gal-new-url" required placeholder="Image URL (https://...)" class="w-full p-2.5 text-xs border border-thm rounded bg-transparent" />
+                <input type="text" id="gal-new-cap" required placeholder="Short Caption" class="w-full p-2.5 text-xs border border-thm rounded bg-transparent" />
+                <button type="submit" class="px-4 py-2 theme-btn-primary text-xs font-bold">+ Add Photo to Gallery</button>
+              </form>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${siteData.gallery.map((g, i) => `
+                  <div class="theme-subtle p-3 flex items-center gap-3">
+                    <img src="${escapeHtml(g.image)}" class="w-16 h-16 rounded object-cover shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-xs truncate">${escapeHtml(g.title)}</div>
+                      <div class="text-[11px] text-mut">${escapeHtml(g.category)}</div>
+                    </div>
+                    <button onclick="siteData.gallery.splice(${i},1); saveSiteData(true); renderCurrentPage();" class="text-rose-500 p-1.5">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        case "blog": {
+          return `
+            <div class="space-y-6">
+              <h2 class="text-xl font-bold border-b border-thm pb-3">Publish & Manage Blog Articles</h2>
+
+              <form onsubmit="publishNewBlog(event)" class="theme-subtle p-4 space-y-3">
+                <div class="text-xs font-bold accent-text uppercase">Write & Publish New Article</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" id="blog-new-title" required placeholder="Article Headline" class="p-2.5 text-xs border border-thm rounded bg-transparent" />
+                  <select id="blog-new-cat" class="p-2.5 text-xs border border-thm rounded bg-transparent">
+                    <option value="Import Business Experience">Import Business Experience</option>
+                    <option value="Technology">Technology</option>
+                    <option value="IT Tips">IT Tips</option>
+                    <option value="Career Development">Career Development</option>
+                  </select>
+                </div>
+                <input type="text" id="blog-new-excerpt" required placeholder="Short Summary / Excerpt" class="w-full p-2.5 text-xs border border-thm rounded bg-transparent" />
+                <textarea id="blog-new-content" rows="4" required placeholder="Write full article body here..." class="w-full p-2.5 text-xs border border-thm rounded bg-transparent"></textarea>
+                <button type="submit" class="px-5 py-2.5 theme-btn-primary text-xs font-bold">Publish Article Live</button>
+              </form>
+
+              <div class="space-y-2.5">
+                <h3 class="text-sm font-bold">Published Articles (${siteData.blogs.length})</h3>
+                ${siteData.blogs.map((b, i) => `
+                  <div class="theme-subtle p-3.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-bold text-sm">${escapeHtml(b.title)}</div>
+                      <div class="text-xs text-mut">${escapeHtml(b.category)} • ${escapeHtml(b.date)}</div>
+                    </div>
+                    <button onclick="siteData.blogs.splice(${i},1); saveSiteData(true); renderCurrentPage();" class="text-rose-500 text-xs font-bold hover:underline">
+                      Delete
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        case "contact": {
+          const c = siteData.contact;
+          return `
+            <div class="space-y-8">
+              <form onsubmit="saveAdminContact(event)" class="space-y-4">
+                <h2 class="text-xl font-bold border-b border-thm pb-3">Update Contact Information</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Professional Email</label>
+                    <input type="email" id="adm-con-email" value="${escapeHtml(c.email)}" class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Phone / WhatsApp</label>
+                    <input type="text" id="adm-con-phone" value="${escapeHtml(c.phone)}" class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">LinkedIn URL</label>
+                    <input type="text" id="adm-con-li" value="${escapeHtml(c.linkedin)}" class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Facebook URL</label>
+                    <input type="text" id="adm-con-fb" value="${escapeHtml(c.facebook)}" class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                </div>
+                <button type="submit" class="px-6 py-2.5 theme-btn-primary text-xs font-bold">Save Contact Details</button>
+              </form>
+
+              <div class="space-y-3 border-t border-thm pt-5">
+                <h3 class="text-lg font-bold">Contact Form Inbox (${siteData.inboxMessages.length})</h3>
+                ${siteData.inboxMessages.length === 0 ? '<p class="text-xs text-mut">No messages yet.</p>' : siteData.inboxMessages.map((m, i) => `
+                  <div class="theme-subtle p-4 space-y-1.5">
+                    <div class="flex justify-between items-start">
+                      <div>
+                        <span class="font-bold text-sm">${escapeHtml(m.name)}</span>
+                        <span class="text-xs text-mut ml-2">&lt;${escapeHtml(m.email)}&gt;</span>
+                      </div>
+                      <button onclick="siteData.inboxMessages.splice(${i},1); saveSiteData(false); renderCurrentPage();" class="text-xs text-rose-500 font-bold">Delete</button>
+                    </div>
+                    <div class="text-xs font-bold accent-text">Subject: ${escapeHtml(m.subject)}</div>
+                    <p class="text-xs text-sec">${escapeHtml(m.message)}</p>
+                    <div class="text-[10px] text-mut">${escapeHtml(m.date)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        case "menus": {
+          return `
+            <div class="space-y-8">
+              <div class="space-y-4">
+                <h2 class="text-xl font-bold border-b border-thm pb-3">Navigation Menu Visibility & Labels</h2>
+                <p class="text-xs text-mut">Toggle checkboxes to show or hide menu pages on the live website, or rename menu titles.</p>
+                <div class="space-y-2.5">
+                  ${siteData.menuConfig.map((m, i) => `
+                    <div class="theme-subtle p-3 flex items-center justify-between gap-3">
+                      <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" ${m.visible ? 'checked' : ''} ${m.id === 'home' ? 'disabled' : ''}
+                          onchange="siteData.menuConfig[${i}].visible = this.checked; saveSiteData(true);"
+                          class="w-4 h-4 accent-emerald-600" />
+                        <span class="text-xs font-bold uppercase text-mut w-24">${m.id}</span>
+                      </label>
+                      <input type="text" value="${escapeHtml(m.label)}"
+                        onchange="siteData.menuConfig[${i}].label = this.value; saveSiteData(true);"
+                        class="flex-1 p-2 text-xs font-semibold border border-thm rounded bg-transparent" />
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <form onsubmit="updateAdminCredentials(event)" class="space-y-4 border-t border-thm pt-5">
+                <h3 class="text-lg font-bold">Change Admin Login Password</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">Admin Username</label>
+                    <input type="text" id="adm-sec-user" value="${escapeHtml(siteData.adminCredentials.username)}" required class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">New Password</label>
+                    <input type="text" id="adm-sec-pass" value="${escapeHtml(siteData.adminCredentials.password)}" required class="w-full p-2.5 text-sm border border-thm rounded bg-transparent" />
+                  </div>
+                </div>
+                <button type="submit" class="px-5 py-2.5 theme-btn-primary text-xs font-bold">Update Admin Credentials</button>
+              </form>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Admin Save Handlers
+    function saveAdminHome(e) {
+      e.preventDefault();
+      siteData.home.fullName = document.getElementById("adm-home-name").value.trim();
+      siteData.home.currentJobTitle = document.getElementById("adm-home-title").value.trim();
+      siteData.home.greeting = document.getElementById("adm-home-greeting").value.trim();
+      siteData.home.introTagline = document.getElementById("adm-home-tagline").value.trim();
+      siteData.home.profileImage = document.getElementById("adm-home-img").value.trim();
+      siteData.home.careerSummary = document.getElementById("adm-home-summary").value.trim();
+      saveSiteData(true);
+    }
+
+    function handleProfilePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById("adm-home-img").value = evt.target.result;
+        siteData.home.profileImage = evt.target.result;
+        saveSiteData(true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminAbout(e) {
+      e.preventDefault();
+      siteData.about.fullName = document.getElementById("adm-about-name").value.trim();
+      siteData.about.dob = document.getElementById("adm-about-dob").value.trim();
+      siteData.about.nationality = document.getElementById("adm-about-nat").value.trim();
+      siteData.about.currentLocation = document.getElementById("adm-about-loc").value.trim();
+      siteData.about.showDob = document.getElementById("adm-about-showdob").checked;
+      siteData.about.careerObjective = document.getElementById("adm-about-obj").value.trim();
+      siteData.about.personalIntro = document.getElementById("adm-about-intro").value.trim();
+      saveSiteData(true);
+    }
+
+    function addNewExperience() {
+      siteData.experience.unshift({
+        id: "exp-" + Date.now(),
+        company: "Organization Name",
+        location: "Feni, Bangladesh",
+        role: "New Job Title",
+        period: "2026 – Present",
+        type: "Full-Time",
+        summary: "Role summary...",
+        responsibilities: ["Key responsibility 1", "Key responsibility 2"]
+      });
+      renderCurrentPage();
+    }
+
+    function deleteExperience(idx) {
+      siteData.experience.splice(idx, 1);
+      renderCurrentPage();
+    }
+
+    function addSkill(group) {
+      siteData.skills[group].push({ name: "New Skill", level: 85 });
+      renderCurrentPage();
+    }
+
+    function removeSkill(group, idx) {
+      siteData.skills[group].splice(idx, 1);
+      renderCurrentPage();
+    }
+
+    function addNewGalleryItem(e) {
+      e.preventDefault();
+      siteData.gallery.unshift({
+        id: "gal-" + Date.now(),
+        title: document.getElementById("gal-new-title").value.trim(),
+        category: document.getElementById("gal-new-cat").value,
+        image: document.getElementById("gal-new-url").value.trim(),
+        caption: document.getElementById("gal-new-cap").value.trim()
+      });
+      saveSiteData(true);
+      renderCurrentPage();
+    }
+
+    function publishNewBlog(e) {
+      e.preventDefault();
+      siteData.blogs.unshift({
+        id: "blog-" + Date.now(),
+        title: document.getElementById("blog-new-title").value.trim(),
+        category: document.getElementById("blog-new-cat").value,
+        date: new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+        readTime: "4 min read",
+        excerpt: document.getElementById("blog-new-excerpt").value.trim(),
+        content: document.getElementById("blog-new-content").value.trim()
+      });
+      saveSiteData(true);
+      renderCurrentPage();
+    }
+
+    function saveAdminContact(e) {
+      e.preventDefault();
+      siteData.contact.email = document.getElementById("adm-con-email").value.trim();
+      siteData.contact.phone = document.getElementById("adm-con-phone").value.trim();
+      siteData.contact.linkedin = document.getElementById("adm-con-li").value.trim();
+      siteData.contact.facebook = document.getElementById("adm-con-fb").value.trim();
+      saveSiteData(true);
+    }
+
+    function updateAdminCredentials(e) {
+      e.preventDefault();
+      siteData.adminCredentials.username = document.getElementById("adm-sec-user").value.trim();
+      siteData.adminCredentials.password = document.getElementById("adm-sec-pass").value.trim();
+      saveSiteData(true);
+    }
+
+    function exportSiteJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(siteData, null, 2));
+      const dlAnchor = document.createElement("a");
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "emam_portfolio_backup.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast("Website JSON backup downloaded!", "success");
+    }
+
+    function resetAllSiteData() {
+      localStorage.removeItem(STORAGE_KEY);
+      siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+      applyAppearance();
+      saveSiteData(false);
+      renderCurrentPage();
+      showToast("Website reset to original default content.", "info");
+    }
+
+    // =========================================================================
+    // PRINTABLE / DOWNLOADABLE CV GENERATOR MODAL
+    // =========================================================================
+    function openCVModal() {
+      const h = siteData.home;
+      const a = siteData.about;
+      const c = siteData.contact;
+
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-thm pb-4 no-print">
+            <div class="font-bold text-base flex items-center gap-2">
+              <i data-lucide="file-check" class="w-5 h-5 accent-text"></i>
+              <span>Executive Curriculum Vitae (CV)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="window.print()" class="px-4 py-2 theme-btn-primary text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> Save as PDF / Print
+              </button>
+              <button onclick="closeModal()" class="p-2 rounded-lg hover:bg-slate-500/10">
+                <i data-lucide="x" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="printable-cv-area" class="space-y-5 text-sm">
+            <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold uppercase tracking-tight">${escapeHtml(h.fullName)}</h1>
+                <div class="font-bold accent-text text-sm mt-0.5">${escapeHtml(h.currentJobTitle)}</div>
+                <div class="text-xs text-mut mt-1">${escapeHtml(a.currentLocation)} • ${escapeHtml(c.email)} • ${escapeHtml(c.phone)}</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider accent-text mb-1">Career Objective</h3>
+              <p class="text-xs leading-relaxed text-sec">${escapeHtml(a.careerObjective)}</p>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider accent-text mb-2">Professional Experience</h3>
+              <div class="space-y-3">
+                ${siteData.experience.map(exp => `
+                  <div>
+                    <div class="flex justify-between font-bold text-xs">
+                      <span>${escapeHtml(exp.role)} — ${escapeHtml(exp.company)}</span>
+                      <span>${escapeHtml(exp.period)}</span>
+                    </div>
+                    <ul class="list-disc list-inside text-xs text-sec mt-1 space-y-0.5">
+                      ${exp.responsibilities.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+                    </ul>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider accent-text mb-1">IT & Technical Skills</h3>
+                <p class="text-xs text-sec">${siteData.skills.itSkills.map(s => escapeHtml(s.name)).join(" • ")}</p>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider accent-text mb-1">Import & Business Operations</h3>
+                <p class="text-xs text-sec">${siteData.skills.businessSkills.map(s => escapeHtml(s.name)).join(" • ")}</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider accent-text mb-1">Education</h3>
+              ${siteData.education.degrees.map(d => `
+                <div class="text-xs mb-1">
+                  <strong>${escapeHtml(d.degree)}</strong> — ${escapeHtml(d.institution)} (${escapeHtml(d.period)})
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // MODAL & TOAST UTILITIES
+    // =========================================================================
+    function openModal(htmlContent) {
+      const modal = document.getElementById("global-modal");
+      const content = document.getElementById("global-modal-content");
+      content.innerHTML = htmlContent;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("global-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("global-modal").addEventListener("click", function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "error" ? "bg-rose-600" : type === "info" ? "bg-slate-800" : "bg-emerald-600";
+      toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyAppearance();
+      updateBrandHeader();
+      renderNavigation();
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
